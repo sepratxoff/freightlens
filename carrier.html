@@ -530,7 +530,7 @@
   async function fetchCarrier() {
     if (!value) { show('error'); return; }
     try {
-      const res = await fetch(`/api/lookup?type=${type}&value=${encodeURIComponent(value)}`);
+      const res = await fetch(`/.netlify/functions/lookup?type=${type}&value=${encodeURIComponent(value)}`);
       if (!res.ok) throw new Error('API error ' + res.status);
       const data = await res.json();
 
